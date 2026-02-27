@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动力引擎 - 唤醒你的潜能</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #0d0d0d;
+      --accent-red: #ff2d2d;
+      --accent-orange: #ff6b2d;
+      --accent-yellow: #ffd000;
+      --text-primary: #ffffff;
+      --text-secondary: #888888;
+      --glass: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .bg-glow-1 {
+      top: -200px;
+      left: -200px;
+      background: var(--accent-red);
+      animation: glowMove1 8s ease-in-out infinite;
+    }
+
+    .bg-glow-2 {
+      bottom: -200px;
+      right: -200px;
+      background: var(--accent-orange);
+      animation: glowMove2 8s ease-in-out infinite;
+    }
+
+    @keyframes glowMove1 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(100px, 100px); }
+    }
+
+    @keyframes glowMove2 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-100px, -100px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--accent-red);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .title {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      text-align: center;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    .input-section {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 24px 28px;
+      font-size: 1.1rem;
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .input-box::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .input-box:focus {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 4px rgba(255, 45, 45, 0.1), 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .input-box:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 20px 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Noto Sans SC', sans-serif;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+      border: none;
+      border-radius: 16px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-start::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-start:hover:not(:disabled)::before {
+      left: 100%;
+    }
+
+    .btn-start:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(255, 45, 45, 0.3);
+    }
+
+    .btn-start:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-start:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-stop {
+      width: 100%;
+      padding: 20px 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Noto Sans SC', sans-serif;
+      letter-spacing: 0.1em;
+      background: transparent;
+      border: 2px solid var(--accent-red);
+      border-radius: 16px;
+      color: var(--accent-red);
+      cursor: pointer;
+      transition: all 0.4s;
+      display: none;
+    }
+
+    .btn-stop.visible {
+      display: block;
+    }
+
+    .btn-stop:hover {
+      background: var(--accent-red);
+      color: white;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      font-size: 1rem;
+      color: var(--accent-orange);
+      letter-spacing: 0.2em;
+    }
+
+    .loading.visible {
+      display: block;
+    }
+
+    .loading-dots::after {
+      content: '';
+      animation: dots 1.5s infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60%, 100% { content: '...'; }
+    }
+
+    .message {
+      color: var(--accent-red);
+      font-size: 0.9rem;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .display-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(20px);
+    }
+
+    .display-overlay.active {
+      display: flex;
+    }
+
+    .message-container {
+      text-align: center;
+      padding: 40px;
+      max-width: 90%;
+    }
+
+    .message-text {
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.4;
+      opacity: 0;
+      transform: scale(0.8);
+      letter-spacing: 0.02em;
+    }
+
+    .message-text.animate {
+      animation: messageReveal 5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes messageReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+        filter: blur(20px);
+      }
+      10% {
+        opacity: 1;
+        transform: scale(1.1);
+        filter: blur(0);
+      }
+      15% {
+        transform: scale(1);
+      }
+      85% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(15px);
+      }
+    }
+
+    .timer {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 1001;
+    }
+
+    .timer.visible {
+      opacity: 1;
+    }
+
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+      width: 0;
+      transition: width 1s linear;
+      z-index: 1001;
+    }
+
+    .progress-bar.visible {
+      width: 100%;
+    }
+
+    .stats {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0.6;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+      
+      .title {
+        font-size: 2rem;
+      }
+      
+      .input-box {
+        padding: 18px 20px;
+        font-size: 1rem;
+      }
+      
+      .btn-start, .btn-stop {
+        padding: 16px 24px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="container">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <span>POWER ENGINE</span>
+    </div>
+    
+    <h1 class="title">唤醒你的<br>真正潜能</h1>
+    <p class="subtitle">承认吧，你只是为自己的懒惰找借口</p>
+    
+    <div class="input-section">
+      <div class="input-wrapper">
+        <input 
+          type="text" 
+          class="input-box" 
+          id="activityInput" 
+          placeholder="你他妈的到底不想做什么？" 
+          maxlength="100"
+          autocomplete="off"
+        >
+      </div>
+      
+      <button class="btn-start" id="startBtn">开始觉醒</button>
+      <button class="btn-stop" id="stopBtn">停止</button>
+      
+      <div class="loading" id="loading">正在唤醒你的良知<span class="loading-dots"></span></div>
+      <div class="message" id="message"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value" id="statReady">0</div>
+        <div class="stat-label">准备好被骂醒</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="statFinished">0</div>
+        <div class="stat-label">已经觉醒</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="display-overlay" id="displayOverlay">
+    <div class="message-container">
+      <div class="message-text" id="messageText"></div>
+    </div>
+  </div>
+
+  <div class="timer" id="timer">剩余 2:00</div>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <script>
+    const activityInput = document.getElementById('activityInput');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const loading = document.getElementById('loading');
+    const message = document.getElementById('message');
+    const displayOverlay = document.getElementById('displayOverlay');
+    const messageText = document.getElementById('messageText');
+    const timer = document.getElementById('timer');
+    const progressBar = document.getElementById('progressBar');
+    const statReady = document.getElementById('statReady');
+    const statFinished = document.getElementById('statFinished');
+
+    let encouragements = [];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let stopRequested = false;
+    let timerInterval = null;
+    let messageTimeout = null;
+    let twoMinuteTimeout = null;
+
+    const messageColors = [
+      '#ff2d2d',
+      '#ff6b2d', 
+      '#ffd000',
+      '#ff2d2d',
+      '#ff6b2d'
+    ];
+
+    async function fetchEncouragements(activity) {
+      const response = await fetch('/api/encourage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ activity })
+      });
+      
+      if (!response.ok) {
+        throw new Error('获取失败');
+      }
+      
+      const data = await response.json();
+      return data.encouragements;
+    }
+
+    function showEncouragement(text) {
+      const color = messageColors[currentIndex % messageColors.length];
+      messageText.textContent = text;
+      messageText.style.color = color;
+      messageText.style.textShadow = `0 0 60px ${color}, 0 0 120px ${color}`;
+      
+      messageText.classList.remove('animate');
+      void messageText.offsetWidth;
+      messageText.classList.add('animate');
+
+      messageTimeout = setTimeout(() => {
+        if (!stopRequested && currentIndex < encouragements.length && isPlaying) {
+          showNextEncouragement();
+        } else {
+          stopPlay();
+        }
+      }, 5000);
+    }
+
+    function showNextEncouragement() {
+      if (currentIndex < encouragements.length && isPlaying && !stopRequested) {
+        showEncouragement(encouragements[currentIndex]);
+        currentIndex++;
+      }
+    }
+
+    function startPlay(encouragementList) {
+      encouragements = encouragementList;
+      currentIndex = 0;
+      isPlaying = true;
+      stopRequested = false;
+      
+      displayOverlay.classList.add('active');
+      stopBtn.classList.add('visible');
+      timer.classList.add('visible');
+      progressBar.classList.add('visible');
+      
+      let timeLeft = 120;
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timer.textContent = `剩余 ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        
+        const progress = ((120 - timeLeft) / 120) * 100;
+        progressBar.style.width = (100 - progress) + '%';
+        
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+        }
+      }, 1000);
+
+      twoMinuteTimeout = setTimeout(() => {
+        stopPlay();
+      }, 120000);
+
+      showNextEncouragement();
+    }
+
+    function stopPlay() {
+      isPlaying = false;
+      stopRequested = true;
+      
+      clearTimeout(messageTimeout);
+      clearInterval(timerInterval);
+      clearTimeout(twoMinuteTimeout);
+      
+      displayOverlay.classList.remove('active');
+      progressBar.classList.remove('visible');
+      stopBtn.classList.remove('visible');
+      timer.classList.remove('visible');
+      
+      activityInput.disabled = false;
+      startBtn.disabled = false;
+      progressBar.style.width = '0';
+      timer.textContent = '剩余 2:00';
+
+      let finished = parseInt(statFinished.textContent) || 0;
+      statFinished.textContent = finished + encouragements.length;
+    }
+
+    startBtn.addEventListener('click', async () => {
+      const activity = activityInput.value.trim();
+      
+      if (!activity) {
+        message.textContent = '说啊！你到底不想做什么？！';
+        return;
+      }
+      
+      message.textContent = '';
+      activityInput.disabled = true;
+      startBtn.disabled = true;
+      loading.classList.add('visible');
+      
+      try {
+        const encouragementList = await fetchEncouragements(activity);
+        
+        if (!encouragementList || encouragementList.length === 0) {
+          throw new Error('没有获取到');
+        }
+        
+        loading.classList.remove('visible');
+        
+        let ready = parseInt(statReady.textContent) || 0;
+        statReady.textContent = ready + 1;
+        
+        startPlay(encouragementList);
+        
+      } catch (error) {
+        loading.classList.remove('visible');
+        message.textContent = '获取失败，再试一次！';
+        activityInput.disabled = false;
+        startBtn.disabled = false;
+      }
+    });
+
+    stopBtn.addEventListener('click', () => {
+      stopPlay();
+    });
+
+    activityInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        startBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
