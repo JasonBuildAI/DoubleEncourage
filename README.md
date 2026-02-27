@@ -2,8 +2,7 @@
 
 一个帮助你突破心理障碍、唤醒行动力的激励应用。通过AI生成的犀利话语，直击痛点，骂醒你的懒惰！
 
-![Preview](https://via.placeholder.com/800x450/1a1a1a/ff2d2d?text=Power+Engine)
-
+![alt text](image.png)
 ## ✨ 特性
 
 - 🎯 **直击痛点** - AI生成的激励话语，犀利、现实、一针见血
